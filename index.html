@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111311" />
+  <title>Frame — AI Reel Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Frame home"><span class="brand-mark">f<span>.</span></span><span>frame</span></a>
+      <span class="top-divider"></span>
+      <button class="project-name" id="projectName">Untitled reel <span class="chevron">⌄</span></button>
+      <div class="top-center"><span class="saved-indicator"><i></i> All changes saved</span></div>
+      <div class="top-actions"><button class="icon-button help-button" title="Keyboard shortcuts">⌘ <span> / </span></button><button class="avatar">S</button><button class="export-button" id="exportMenuBtn"><span>Export</span><span class="export-arrow">↗</span></button></div>
+    </header>
+    <main class="workspace">
+      <aside class="media-panel panel">
+        <div class="panel-title-row"><div><h2>Media</h2><span class="subtle" id="mediaCount">0 files</span></div><button class="small-icon" id="mediaMore" title="Media options">···</button></div>
+        <div class="media-tabs"><button class="active" data-filter="all">All <span id="allCount">0</span></button><button data-filter="video">Video</button><button data-filter="image">Image</button><button data-filter="audio">Audio</button></div>
+        <div class="media-search"><span>⌕</span><input id="mediaSearch" placeholder="Find media" /></div>
+        <div class="media-list" id="mediaList"></div>
+        <button class="import-button" id="importButton"><span>＋</span> Import media <kbd>I</kbd></button>
+        <input type="file" id="fileInput" accept="video/*,image/*,audio/*" multiple hidden />
+        <div class="media-tip"><span class="tip-star">✳</span><div><b>Your creative starts here</b><p>Bring in footage, images, a logo, or a soundtrack.</p></div></div>
+      </aside>
+
+      <section class="preview-panel panel">
+        <div class="preview-toolbar"><div class="toolbar-left"><span class="section-label">PREVIEW</span><span class="toolbar-divider"></span><button class="format-select" id="formatButton">9:16 <span>⌄</span></button><span class="resolution">720 × 1280</span></div><div class="toolbar-right"><button class="tool-button" id="safeAreaBtn" title="Toggle safe areas">▣</button><button class="tool-button" id="fullscreenBtn" title="Fullscreen preview">⛶</button><span class="toolbar-divider"></span><button class="tool-button" title="Preview quality">◉ <span class="quality">Fit</span></button></div></div>
+        <div class="stage-wrap"><div class="stage" id="stage"><div class="stage-glow"></div><div class="safe-area"></div><div class="stage-content" id="stageContent"><span class="stage-kicker">A LITTLE MORE</span><h1>Room to<br><em>become.</em></h1><div class="stage-line"></div><span class="stage-foot">A note on making space for yourself</span><span class="stage-brand">f.</span></div><div class="stage-placeholder hidden" id="stagePlaceholder"><span>✳</span><p>Import a clip or image<br/>to start your reel</p></div><div class="stage-play-indicator" id="playIndicator">Ⅱ</div><div class="stage-timecode" id="stageTimecode">00:00:02:08</div></div></div>
+        <div class="transport"><button class="transport-side" id="toStart" title="Go to start">|◀</button><button class="transport-side" id="stepBack" title="Previous frame">‹</button><button class="play-button" id="playButton" aria-label="Play">▶</button><button class="transport-side" id="stepForward" title="Next frame">›</button><button class="transport-side" id="toEnd" title="Go to end">▶|</button><span class="transport-time" id="transportTime">00:00:02:08 <span>/</span> 00:00:15:00</span><span class="transport-spacer"></span><button class="transport-side" id="muteBtn" title="Mute preview">♬</button><span class="volume-bar"><i></i></span><button class="transport-side" id="loopBtn" title="Loop playback">↻</button></div>
+      </section>
+
+      <aside class="inspector panel" id="inspector">
+        <div class="inspector-header"><h2>Inspector</h2><button class="small-icon" id="inspectorClose" title="Close inspector">×</button></div>
+        <div id="inspectorBody" class="inspector-body"><div class="empty-inspector"><span class="empty-glyph">◫</span><b>Make it yours</b><p>Select a clip on the timeline to adjust its settings.</p><button id="addTextButton" class="outline-action"><span>＋</span> Add text</button></div></div>
+      </aside>
+
+      <section class="timeline-panel panel">
+        <div class="timeline-top"><div class="timeline-tabs"><button class="active">Timeline</button><button id="editLogTab">Edit log <span class="log-count" id="logCount">0</span></button></div><div class="timeline-tools"><button class="tool-button" id="undoButton" title="Undo (Ctrl+Z)">↶</button><button class="tool-button" id="redoButton" title="Redo (Ctrl+Shift+Z)">↷</button><span class="toolbar-divider"></span><button class="tool-button" id="splitButton" title="Split clip at playhead (S)">✂ <span>Split</span></button><button class="tool-button" id="deleteButton" title="Delete clip (Delete)">⌫</button><button class="tool-button" id="rippleButton" title="Ripple delete and close the gap">⇤ <span>Ripple</span></button><span class="toolbar-divider"></span><button class="tool-button" id="addTrackButton" title="Add a text layer">＋ <span>Track</span></button><span class="toolbar-divider"></span><button class="tool-button" id="zoomOut">−</button><div class="zoom-track"><i id="zoomThumb"></i></div><button class="tool-button" id="zoomIn">＋</button></div></div>
+        <div class="timeline-content"><div class="track-labels" id="trackLabels"></div><div class="timeline-scroll" id="timelineScroll"><div class="timeline-inner" id="timelineInner"><div class="ruler" id="ruler"></div><div class="playhead" id="playhead"><i></i></div><div class="tracks" id="tracks"></div></div></div></div>
+        <div class="timeline-footer"><div class="footer-left"><span class="fps">30 FPS</span><span class="footer-divider"></span><span>00:00:00:00</span></div><div class="footer-center"><span class="keyboard-hint"><kbd>S</kbd> Split</span><span class="keyboard-hint"><kbd>⌫</kbd> Delete</span><span class="keyboard-hint"><kbd>Space</kbd> Play</span></div><div class="footer-right"><span class="duration-label">Sequence duration</span><b id="durationLabel">00:00:15:00</b></div></div>
+      </section>
+
+      <aside class="chat-panel panel">
+        <div class="chat-header"><div><h2>Creative partner</h2><span class="ai-status"><i></i> Ready to make</span></div><button class="small-icon" title="More options">···</button></div>
+        <div class="chat-context"><span class="context-icon">✳</span><div><b>Let’s shape your story</b><p>Tell me what you have in mind. English, Arabic, or Darija — all good.</p></div></div>
+        <div class="chat-messages" id="chatMessages"><div class="date-separator"><span>TODAY</span></div><div class="assistant-message"><div class="assistant-avatar">✳</div><div class="message-content"><div class="message-author">Frame <span>09:41</span></div><p>Your reel is set up for <b>9:16</b>. Add your media, then tell me the feeling or story you want to create. I’ll make edits on the timeline for you to review.</p><div class="suggestions"><button data-prompt="Add an animated Arabic title at the beginning">Add a title</button><button data-prompt="Make the title pop in and add a gentle whoosh">Add motion + sound</button><button data-prompt="Create a 12 second reel with a warm, calm feel">Shape the story</button></div></div></div></div>
+        <div class="chat-composer-wrap"><div class="composer-tools"><button class="composer-tool" id="attachButton" title="Attach media">＋</button><button class="composer-tool" id="soundButton" title="Add a sound effect">♫</button><span class="composer-divider"></span><button class="language-button" id="languageButton">EN <span>⌄</span></button><span class="composer-spacer"></span><span class="voice-hint">↗</span></div><div class="chat-composer"><textarea id="chatInput" rows="2" placeholder="Describe the edit you’re imagining…"></textarea><button class="send-button" id="sendButton" title="Send message">↑</button></div><div class="composer-foot"><span><span class="sparkle">✳</span> AI edits are always reversible</span><span>⌘ ↵ to send</span></div></div>
+      </aside>
+    </main>
+    <div class="toast" id="toast"></div>
+    <div class="modal-backdrop hidden" id="modalBackdrop"><div class="export-modal"><button class="modal-close" id="modalClose">×</button><div class="modal-icon">↗</div><h2>Export your reel</h2><p>Choose a format for this <b>9:16 · 720 × 1280</b> sequence.</p><button class="export-option" id="fcpxmlExport"><span class="option-icon">⌘</span><span><b>DaVinci Resolve timeline</b><small>FCPXML · editable tracks and clips</small></span><span>↓</span></button><button class="export-option" id="mp4Export"><span class="option-icon">▶</span><span><b>MP4 video</b><small>H.264 · preview composition</small></span><span>↓</span></button><div class="export-note">Tip: import the FCPXML into Resolve to keep editing.</div></div></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
